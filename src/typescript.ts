@@ -1,5 +1,21 @@
 import { defineConfig } from "oxlint"
 
+const restrictedSyntax = [
+  {
+    selector:
+      "ObjectExpression > SpreadElement > ConditionalExpression:matches([consequent.properties.length=0], [alternate.properties.length=0])",
+    message:
+      "Make the property accept `undefined`, use a null coalescing operator `??` or build the optional property on an explicitly typed object. Otherwise, this statement is not type safe and typescript will not warn of typos.",
+  },
+]
+
+export const allowReExports = defineConfig({
+  rules: {
+    "eslint-js/no-restricted-syntax": ["error", ...restrictedSyntax],
+    "oxc/no-barrel-file": "off",
+  },
+})
+
 export default defineConfig({
   plugins: ["import", "node", "oxc", "promise", "typescript", "unicorn"],
   jsPlugins: [{ name: "eslint-js", specifier: "oxlint-plugin-eslint" }],
@@ -102,11 +118,10 @@ export default defineConfig({
     // ESLINT - RESTRICTION
     "eslint-js/no-restricted-syntax": [
       "error",
+      ...restrictedSyntax,
       {
-        selector:
-          "ObjectExpression > SpreadElement > ConditionalExpression:matches([consequent.properties.length=0], [alternate.properties.length=0])",
-        message:
-          "Make the property accept `undefined`, use a null coalescing operator `??` or build the optional property on an explicitly typed object. Otherwise, this statement is not type safe and typescript will not warn of typos.",
+        selector: "ExportNamedDeclaration[source], ExportAllDeclaration",
+        message: "Import directly from the module that defines the export.",
       },
     ],
 
