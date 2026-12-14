@@ -12,7 +12,7 @@ const restrictedSyntax = [
 export const allowReExports = defineConfig({
   rules: {
     "eslint-js/no-restricted-syntax": ["error", ...restrictedSyntax],
-    "oxc/no-barrel-file": "off",
+    "unicorn/prefer-export-from": "off",
   },
 })
 
@@ -236,6 +236,7 @@ export default defineConfig({
     "import/no-empty-named-blocks": "error",
     "import/no-named-as-default": "error",
     "import/no-named-as-default-member": "error",
+    "import/no-namespace": "error",
     "import/no-self-import": "error",
     "import/no-unassigned-import": [
       "error",
@@ -283,9 +284,6 @@ export default defineConfig({
     // OXC - PERF
     "oxc/no-accumulating-spread": "error",
     "oxc/no-map-spread": "off", // values.map((value) => ({ ...value, other: "property" })) is a convenient way to add properties to an object that should be immutable
-
-    // OXC - RESTRICTION
-    "oxc/no-barrel-file": ["error", { threshold: 0 }],
 
     // PROMISE - CORRECTNESS
     "promise/no-callback-in-promise": "error",
@@ -526,6 +524,7 @@ export default defineConfig({
 
     // UNICORN - RESTRICTION
     "unicorn/import-style": "error",
+    "unicorn/prefer-export-from": "error",
     "unicorn/prefer-node-protocol": "error",
 
     // UNICORN - STYLE
