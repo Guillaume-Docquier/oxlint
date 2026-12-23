@@ -36,16 +36,16 @@
     "typecheck": "tsc --project tsconfig.json"
   },
   "devDependencies": {
-    "@guillaume-docquier/oxfmt": "^1.0.29",
-    "@semantic-release/exec": "^8.0.0",
-    "@semantic-release/github": "^13.0.0",
+    "@guillaume-docquier/oxfmt": "^1.0.32",
+    "@semantic-release/exec": "^8.0.1",
+    "@semantic-release/github": "^13.0.2",
     "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "semantic-release": "^26.0.2",
-    "typescript": "^7.0.2"
+    "lint-staged": "^17.7.1",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "semantic-release": "^26.0.3",
+    "typescript": "^7.1.2"
   },
   "peerDependencies": {
     "oxlint": "^1.90.0",
