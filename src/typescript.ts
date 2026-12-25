@@ -236,7 +236,7 @@ export default defineConfig({
     "import/no-empty-named-blocks": "error",
     "import/no-named-as-default": "error",
     "import/no-named-as-default-member": "error",
-    "import/no-namespace": "error",
+    "import/no-namespace": ["error", { ignore: ["node:fs"] }],
     "import/no-self-import": "error",
     "import/no-unassigned-import": [
       "error",
@@ -523,7 +523,7 @@ export default defineConfig({
     "unicorn/prefer-set-has": "error",
 
     // UNICORN - RESTRICTION
-    "unicorn/import-style": "error",
+    "unicorn/import-style": ["error", { styles: { "node:fs": { namespace: true } } }],
     "unicorn/prefer-export-from": "error",
     "unicorn/prefer-node-protocol": "error",
 
